@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f7f4">
+<title>Meu Dinheiro Organizado</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+:root{--bg:#f5f7f4;--paper:#fff;--ink:#17251f;--muted:#7b8981;--line:#e8ede8;--green:#1d5b43;--green2:#eaf3ed;--lime:#c8e4a3;--red:#bd6258;--shadow:0 12px 35px rgba(24,48,35,.055)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:14px}button,input,select{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh;max-width:1600px;margin:auto}
+.sidebar{padding:28px 18px;background:#fbfcfa;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:34px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 9px}.brandmark{width:36px;height:36px;border-radius:12px;background:var(--green);display:grid;place-items:center;color:white;font:800 18px Manrope}.brandname{font:800 15px Manrope;letter-spacing:-.5px}.brandname span{display:block;font:500 10px 'DM Sans';color:var(--muted);letter-spacing:.2px;margin-top:1px}
+.navlabel{font-size:10px;letter-spacing:1.3px;font-weight:700;color:#9aa69f;padding:0 12px;margin-bottom:9px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#65736b;text-align:left;padding:12px;border-radius:10px;display:flex;align-items:center;gap:12px;font-weight:600}.nav button.active{background:var(--green2);color:var(--green)}.nav button:hover{background:#f0f4ef}.ico{width:18px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;background:#f0f4ee;border-radius:15px;padding:16px}.side-bottom strong{font:700 13px Manrope}.side-bottom p{font-size:12px;color:var(--muted);line-height:1.5;margin:7px 0 12px}.side-bottom button{border:0;background:var(--green);color:white;border-radius:9px;padding:9px 12px;font-size:12px;font-weight:700}
+main{padding:30px 42px 50px;max-width:1250px;width:100%;margin:0 auto}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}.eyebrow{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.5px}.top h1{font:800 25px Manrope;letter-spacing:-1px;margin:5px 0 0}.topright{display:flex;align-items:center;gap:13px}.month{border:1px solid var(--line);background:white;border-radius:10px;padding:10px 13px;color:#4f5e55;font-weight:600}.avatar{width:37px;height:37px;border-radius:50%;background:#e2ebdf;color:var(--green);display:grid;place-items:center;font-weight:800}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px}.sectionhead h2{font:700 16px Manrope;margin:0;letter-spacing:-.3px}.sub{color:var(--muted);font-size:12px;margin-top:4px}.btn{border:0;border-radius:9px;background:var(--green);color:white;padding:10px 14px;font-weight:700;font-size:12px}.btn:hover{background:#164a36}.btn-light{border:1px solid var(--line);background:white;color:var(--ink);border-radius:9px;padding:9px 12px;font-weight:600;font-size:12px}
+.grid{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:14px}.card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:var(--shadow);min-width:0}.balance{background:var(--green);color:white;border:0;position:relative;overflow:hidden}.balance:after{content:"";position:absolute;width:210px;height:210px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-65px;top:-105px;box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 48px rgba(255,255,255,.025)}.balance .muted{color:#c2d7cb}.balance .amount{font:800 29px Manrope;letter-spacing:-1px;margin:12px 0 17px}.balancefoot{display:flex;gap:20px;font-size:11px;color:#d5e6dc}.balancefoot b{display:block;font-size:13px;color:white;margin-top:4px}.metriclabel{font-size:12px;color:var(--muted);font-weight:600}.metric{font:800 22px Manrope;margin:12px 0 8px;letter-spacing:-.6px}.trend{font-size:11px;color:var(--green);font-weight:700}.trend.down{color:var(--red)}
+.contentgrid{display:grid;grid-template-columns:1.45fr 1fr;gap:14px}.chartbox{height:190px;display:flex;align-items:end;gap:13px;padding:18px 5px 2px}.barcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:end}.bars{height:145px;width:100%;display:flex;align-items:end;justify-content:center;gap:4px}.bar{width:13px;border-radius:5px 5px 2px 2px;background:#dce8df}.bar.in{background:#3d8060}.barlabel{font-size:10px;color:#97a39b}.legend{display:flex;gap:14px;color:var(--muted);font-size:11px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:#3d8060}.dot.gray{background:#dce8df}
+.goal{margin:14px 0}.goalrow{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:600}.goalrow span:last-child{color:var(--muted);font-weight:500}.progress{height:7px;background:#edf1ed;border-radius:9px;margin-top:9px;overflow:hidden}.progress i{display:block;height:100%;background:#4d8768;border-radius:9px}
+.list{display:grid;gap:0}.item{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f0f3ef;gap:10px}.item:last-child{border:0}.itemleft{display:flex;align-items:center;gap:10px;min-width:0}.itemicon{width:34px;height:34px;border-radius:11px;background:#f1f5f0;display:grid;place-items:center;color:var(--green);font-size:14px}.itemname{font-weight:700;font-size:12px}.itemmeta{font-size:10px;color:var(--muted);margin-top:3px}.value{font-weight:700;font-size:12px;white-space:nowrap}.negative{color:var(--red)}.positive{color:var(--green)}
+.page{display:none}.page.active{display:block}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.field{display:grid;gap:6px}.field label{font-size:11px;color:#66756c;font-weight:700}.field input,.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:#76a88b}.formactions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}.empty{color:var(--muted);padding:22px 0;text-align:center;font-size:12px}.goalform{display:flex;gap:8px;margin-top:12px}.goalform input{min-width:0;flex:1;border:1px solid var(--line);border-radius:9px;padding:10px}.notice{background:#f2f6f1;border-radius:10px;padding:12px;color:#65736b;font-size:11px;line-height:1.5;margin-top:16px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{padding:12px 15px;border-right:0;border-bottom:1px solid var(--line);gap:12px}.brand{padding:2px 4px}.navlabel,.side-bottom{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.nav button .ico{display:none}main{padding:22px 18px 40px}.grid{grid-template-columns:1fr 1fr}.balance{grid-column:1/-1}.contentgrid{grid-template-columns:1fr}}
+@media(max-width:520px){.top{align-items:flex-start}.top h1{font-size:22px}.topright{gap:7px}.month{padding:9px;font-size:11px}.grid{gap:9px}.card{padding:15px}.metric{font-size:19px}.balance .amount{font-size:26px}.formgrid{grid-template-columns:1fr}.nav button{font-size:11px}.sectionhead{margin-top:23px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brandmark">M</div><div class="brandname">meu dinheiro<span>ORGANIZADO</span></div></div>
+  <div><div class="navlabel">MENU PRINCIPAL</div><nav class="nav">
+    <button class="active" data-page="inicio"><span class="ico">⌂</span>Visão geral</button>
+    <button data-page="movimentos"><span class="ico">↕</span>Movimentações</button>
+    <button data-page="metas"><span class="ico">◎</span>Metas</button>
+    <button data-page="dividas"><span class="ico">▤</span>Planejar dívidas</button>
+  </nav></div>
+  <div class="side-bottom"><strong>Pequenos passos, grandes mudanças.</strong><p>Organize seu dinheiro com clareza e acompanhe sua evolução.</p><button onclick="showPage('movimentos')">Adicionar movimento</button></div>
+</aside>
+<main>
+<header class="top"><div><div class="eyebrow">SEU ESPAÇO FINANCEIRO</div><h1 id="pageTitle">Visão geral</h1></div><div class="topright"><div class="month" id="monthLabel"></div><div class="avatar">M</div></div></header>
+<section class="page active" id="inicio">
+  <div class="grid">
+    <div class="card balance"><div class="metriclabel muted">SALDO DO MÊS</div><div class="amount" id="balance">R$ 0,00</div><div class="balancefoot"><div>Entradas<b id="inTotal">R$ 0,00</b></div><div>Saídas<b id="outTotal">R$ 0,00</b></div></div></div>
+    <div class="card"><div class="metriclabel">Total que entrou</div><div class="metric positive" id="inMetric">R$ 0,00</div><div class="trend">↗ Suas receitas do mês</div></div>
+    <div class="card"><div class="metriclabel">Total que saiu</div><div class="metric negative" id="outMetric">R$ 0,00</div><div class="trend down">↘ Seus gastos do mês</div></div>
+  </div>
+  <div class="contentgrid">
+    <div>
+      <div class="sectionhead"><div><h2>Movimentação do mês</h2><div class="sub">Entradas e saídas registradas</div></div><button class="btn-light" onclick="showPage('movimentos')">Ver tudo</button></div>
+      <div class="card"><div class="legend"><span><i class="dot"></i>Entradas</span><span><i class="dot gray"></i>Saídas</span></div><div class="chartbox" id="chart"></div></div>
+      <div class="sectionhead"><div><h2>Últimas movimentações</h2><div class="sub">Seus registros mais recentes</div></div></div>
+      <div class="card"><div class="list" id="recent"></div></div>
+    </div>
+    <div>
+      <div class="sectionhead"><div><h2>Suas metas</h2><div class="sub">O progresso começa no planejamento</div></div><button class="btn-light" onclick="showPage('metas')">Gerenciar</button></div>
+      <div class="card" id="goalPreview"></div>
+      <div class="sectionhead"><div><h2>Organização em dia</h2><div class="sub">Um passo de cada vez</div></div></div>
+      <div class="card"><div style="font:700 14px Manrope;margin-bottom:7px">Seu dinheiro, suas escolhas.</div><div class="sub" style="line-height:1.6">Registre o que entra e o que sai. Com o tempo, você consegue enxergar melhor seus hábitos e tomar decisões com mais consciência.</div><div class="notice">Seus dados ficam salvos apenas neste navegador. Esta versão não acessa contas bancárias nem realiza pagamentos.</div></div>
+    </div>
+  </div>
+</section>
+<section class="page" id="movimentos">
+  <div class="sectionhead"><div><h2>Registrar movimentação</h2><div class="sub">Adicione uma entrada ou saída ao seu controle.</div></div></div>
+  <div class="card">
+    <form id="moveForm"><div class="formgrid">
+      <div class="field"><label>Tipo</label><select id="type"><option value="entrada">Entrada</option><option value="saida">Saída</option></select></div>
+      <div class="field"><label>Valor (R$)</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="Ex.: 250,00" required></div>
+      <div class="field"><label>Descrição</label><input id="description" maxlength="60" placeholder="Ex.: Salário, mercado..." required></div>
+      <div class="field"><label>Categoria</label><select id="category"><option>Salário</option><option>Moradia</option><option>Alimentação</option><option>Transporte</option><option>Educação</option><option>Lazer</option><option>Saúde</option><option>Contas</option><option>Outros</option></select></div>
+      <div class="field"><label>Data</label><input id="date" type="date" required></div>
+    </div><div class="formactions"><button class="btn" type="submit">Salvar movimentação</button></div></form>
+  </div>
+  <div class="sectionhead"><div><h2>Histórico</h2><div class="sub">Tudo o que você registrou neste dispositivo</div></div><button class="btn-light" onclick="exportData()">Exportar dados</button></div>
+  <div class="card"><div class="list" id="allMoves"></div></div>
+</section>
+<section class="page" id="metas">
+  <div class="sectionhead"><div><h2>Metas financeiras</h2><div class="sub">Defina um objetivo e acompanhe seu progresso.</div></div></div>
+  <div class="card"><form id="goalForm"><div class="formgrid"><div class="field"><label>Nome da meta</label><input id="goalName" placeholder="Ex.: Reserva de emergência" required></div><div class="field"><label>Valor que deseja juntar (R$)</label><input id="goalTarget" type="number" min="1" step=".01" placeholder="Ex.: 2000" required></div></div><div class="formactions"><button class="btn">Criar meta</button></div></form></div>
+  <div class="sectionhead"><div><h2>Seus objetivos</h2><div class="sub">Atualize o valor guardado sempre que puder.</div></div></div><div class="card" id="allGoals"></div>
+</section>
+<section class="page" id="dividas">
+  <div class="sectionhead"><div><h2>Planejador de dívidas</h2><div class="sub">Faça uma simulação simples para entender o prazo estimado.</div></div></div>
+  <div class="card"><div class="formgrid">
+    <div class="field"><label>Valor atual da dívida (R$)</label><input id="debt" type="number" min="0" step=".01" placeholder="Ex.: 1500"></div>
+    <div class="field"><label>Juros ao mês (%)</label><input id="interest" type="number" min="0" step=".01" placeholder="Ex.: 3.5"></div>
+    <div class="field"><label>Quanto pode pagar por mês (R$)</label><input id="payment" type="number" min="0" step=".01" placeholder="Ex.: 200"></div>
+  </div><div class="formactions"><button class="btn" onclick="calculateDebt()">Calcular estimativa</button></div><div id="debtResult" class="notice" style="display:none"></div></div>
+  <div class="notice">A simulação é educativa e simplificada. Contratos podem ter tarifas, encargos e regras diferentes. Confira os valores diretamente com o credor antes de tomar decisões.</div>
+</section>
+</main></div>
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+let moves=JSON.parse(localStorage.getItem('mdo_moves')||'[]');
+let goals=JSON.parse(localStorage.getItem('mdo_goals')||'[]');
+const today=new Date(); $('date').value=today.toISOString().slice(0,10);
+$('monthLabel').textContent=today.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+function save(){localStorage.setItem('mdo_moves',JSON.stringify(moves));localStorage.setItem('mdo_goals',JSON.stringify(goals));render()}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));$('pageTitle').textContent=({inicio:'Visão geral',movimentos:'Movimentações',metas:'Metas financeiras',dividas:'Planejar dívidas'})[name];}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+$('moveForm').addEventListener('submit',e=>{e.preventDefault();moves.unshift({id:Date.now(),type:$('type').value,amount:Number($('amount').value),description:$('description').value.trim(),category:$('category').value,date:$('date').value});e.target.reset();$('date').value=today.toISOString().slice(0,10);save();showPage('movimentos')});
+$('goalForm').addEventListener('submit',e=>{e.preventDefault();goals.push({id:Date.now(),name:$('goalName').value.trim(),target:Number($('goalTarget').value),saved:0});e.target.reset();save()});
+function moveHTML(m){return `<div class="item"><div class="itemleft"><div class="itemicon">${m.type==='entrada'?'↗':'↘'}</div><div><div class="itemname">${escapeHtml(m.description)}</div><div class="itemmeta">${escapeHtml(m.category)} · ${new Date(m.date+'T12:00:00').toLocaleDateString('pt-BR')}</div></div></div><div class="value ${m.type==='entrada'?'positive':'negative'}">${m.type==='entrada'?'+':'−'} ${money(m.amount)}</div></div>`}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+const month=today.toISOString().slice(0,7),cur=moves.filter(m=>m.date.startsWith(month)),inc=cur.filter(m=>m.type==='entrada').reduce((a,m)=>a+m.amount,0),out=cur.filter(m=>m.type==='saida').reduce((a,m)=>a+m.amount,0);
+$('balance').textContent=money(inc-out);$('inTotal').textContent=money(inc);$('outTotal').textContent=money(out);$('inMetric').textContent=money(inc);$('outMetric').textContent=money(out);
+$('recent').innerHTML=moves.slice(0,5).map(moveHTML).join('')||'<div class="empty">Ainda não há movimentações. Comece registrando uma entrada ou saída.</div>';
+$('allMoves').innerHTML=moves.map(moveHTML).join('')||'<div class="empty">Seu histórico aparecerá aqui.</div>';
+$('goalPreview').innerHTML=goals.slice(0,3).map(goalHTML).join('')||'<div class="empty">Você ainda não criou uma meta.</div>';
+$('allGoals').innerHTML=goals.map(g=>goalHTML(g,true)).join('')||'<div class="empty">Crie sua primeira meta para acompanhar seu progresso.</div>';
+const months=[];for(let i=5;i>=0;i--){let d=new Date(today.getFullYear(),today.getMonth()-i,1);months.push(d.toISOString().slice(0,7))}
+$('chart').innerHTML=months.map(k=>{let a=moves.filter(m=>m.date.startsWith(k)&&m.type==='entrada').reduce((s,m)=>s+m.amount,0),b=moves.filter(m=>m.date.startsWith(k)&&m.type==='saida').reduce((s,m)=>s+m.amount,0),max=Math.max(a,b,1);return `<div class="barcol"><div class="bars"><div class="bar in" style="height:${Math.max(3,a/max*100)}%"></div><div class="bar" style="height:${Math.max(3,b/max*100)}%"></div></div><div class="barlabel">${new Date(k+'-02T12:00:00').toLocaleDateString('pt-BR',{month:'short'}).replace('.','')}</div></div>`}).join('');
+}
+function goalHTML(g,editable=false){let pct=Math.min(100,g.saved/g.target*100);return `<div class="goal"><div class="goalrow"><span>${escapeHtml(g.name)}</span><span>${money(g.saved)} / ${money(g.target)}</span></div><div class="progress"><i style="width:${pct}%"></i></div>${editable?`<div class="goalform"><input id="add-${g.id}" type="number" min=".01" step=".01" placeholder="Valor para adicionar"><button class="btn" onclick="addGoal(${g.id})">Adicionar</button><button class="btn-light" onclick="deleteGoal(${g.id})">Excluir</button></div>`:''}</div>`}
+function addGoal(id){let v=Number($('add-'+id).value);if(v>0){let g=goals.find(x=>x.id===id);g.saved+=v;save()}}
+function deleteGoal(id){if(confirm('Excluir esta meta?')){goals=goals.filter(g=>g.id!==id);save()}}
+function calculateDebt(){let d=Number($('debt').value),r=Number($('interest').value)/100,p=Number($('payment').value),box=$('debtResult');box.style.display='block';if(d<=0||p<=0||r<0){box.textContent='Preencha os três campos com valores válidos.';return}let balance=d,months=0,total=0;while(balance>.01&&months<1200){let fee=balance*r;if(p<=fee){box.textContent='Com esse pagamento, a parcela não cobre os juros mensais. Será necessário aumentar o valor pago ou renegociar a dívida.';return}let paid=Math.min(p,balance+fee);balance=balance+fee-paid;total+=paid;months++}box.textContent=months>=1200?'O prazo estimado ultrapassa 100 anos. Revise os valores.':`Estimativa: ${months} ${months===1?'mês':'meses'} para quitar. Total aproximado pago: ${money(total)}. É uma simulação, não uma proposta de quitação.`}
+function exportData(){let blob=new Blob([JSON.stringify({moves,goals},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='meu-dinheiro-organizado-backup.json';a.click();URL.revokeObjectURL(a.href)}
+render();
+</script>
+</body></html>
